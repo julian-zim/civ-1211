@@ -35,6 +35,14 @@ run/
 # local scratch files
 /tmp/
 /data.lnk
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.pt
+events.out.tfevents.*
+/runs/
+/slurm-*.out
+/.venv/
 
 # java
 
