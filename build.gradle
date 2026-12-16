@@ -27,10 +27,18 @@ loom {
 	}
 
 	mods {
-		"template-mod" {
+		"virtopia-civ" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "civ-gametest"
+		enableClientGameTests = false
 	}
 }
 

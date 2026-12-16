@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.virtopia.civ.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["HearingMixin", "TradeMixin"],
+  "injectors": {"defaultRequire": 1}
+}
