@@ -25,6 +25,24 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build -Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r python/requirements.txt
+          python -m pip check
+      - name: Check trainer, cluster scripts and live bridge
+        env:
+          PYTHONPATH: python
+          OMP_NUM_THREADS: '1'
+        run: |
+          python -m unittest discover -s python/tests -v
+          bash cluster/test_submit.sh
+          python cluster/test_live_job.py
+          python -m torch.distributed.run --standalone --nproc-per-node=2 -m civ.train --out runs/ddp --envs 8 --episode 8 --horizon 4 --hidden 16 --updates 2 --eval-worlds 2 --epochs 1
+          python -m civ.gamecheck --out runs/bridge --decisions 64 --checkpoint runs/ddp/best.pt
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
